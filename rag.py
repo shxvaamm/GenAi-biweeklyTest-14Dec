@@ -113,7 +113,7 @@ def retrieve_top_chunks(question: str, top_k: int = TOP_K) -> list[dict]:
 
 def _get_gemini_client() -> tuple[genai.Client, str]:
     api_key = os.getenv("GEMINI_API_KEY")
-    model_name = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    model_name = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
     if not api_key or api_key == "your_gemini_api_key_here":
         raise EnvironmentError(
             "GEMINI_API_KEY is not set. Please configure it in your .env file."
@@ -140,7 +140,6 @@ def answer(question: str) -> dict:
             contents=user_prompt,
             config=types.GenerateContentConfig(
                 system_instruction=SYSTEM_INSTRUCTION,
-                temperature=0.0,
                 response_mime_type="application/json",
             ),
         )
